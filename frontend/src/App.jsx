@@ -7,6 +7,8 @@ const ALLOWED_FILE_TYPES = [
   "application/msword"
 ];
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+
 function App() {
   const [resumeText, setResumeText] = useState("");
   const [jobText, setJobText] = useState("");
@@ -57,7 +59,7 @@ function App() {
 
       formData.append("job", jobText.trim());
 
-      const response = await axios.post("http://localhost:3000/analyze", formData, {
+      const response = await axios.post(`${API_URL}/analyze`, formData, {
         headers: { "Content-Type": "multipart/form-data" }
       });
 
